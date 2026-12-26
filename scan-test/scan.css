@@ -1,0 +1,65 @@
+/* The scanner's test page, in the app's look (../theme.css). */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1rem/1.5 var(--font-body); -webkit-text-size-adjust: 100%; }
+main, footer { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+main { padding-top: max(16px, env(safe-area-inset-top)); }
+h1 { font: var(--weight-display) 1.5rem/1.2 var(--font-display); margin: 0 0 6px; }
+h2 { font: var(--weight-display) 1.25rem/1.25 var(--font-display); margin: 0; text-wrap: balance; }
+h2:focus { outline: none; }
+p { margin: 0; }
+a { color: var(--accent); text-underline-offset: 2px; }
+::selection { background: var(--accent-soft); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.note, #took, #status, figcaption, footer { color: var(--muted); font-size: 0.9rem; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--radius-md);
+  background: var(--surface); color: var(--ink); font: 500 1rem/1.2 var(--font-body); cursor: pointer; transition: border-color var(--dur-fast); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.btn:disabled { opacity: .6; cursor: default; }
+@media (hover: hover) { .btn:not(.primary):hover, .printing:hover { border-color: var(--muted); } }
+
+#start { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 16px; }
+#start .note { grid-column: 1 / -1; }
+#photo-label { position: relative; overflow: hidden; }
+#photo-label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+#photo { position: absolute; inset: 0; opacity: 0; font-size: 16px; cursor: pointer; }
+#photo::file-selector-button { cursor: pointer; }
+
+#loading { margin-top: 16px; }
+progress { display: block; width: 100%; height: 8px; margin-top: 6px; appearance: none; border: 0; border-radius: var(--radius-xs); overflow: hidden; background: var(--sunk); }
+progress::-webkit-progress-bar { background: var(--sunk); }
+progress::-webkit-progress-value { background: var(--accent); }
+progress::-moz-progress-bar { background: var(--accent); }
+#problem { margin-top: 16px; padding: 10px 14px; border-radius: var(--radius); background: var(--warn-soft); overflow-wrap: anywhere; }
+
+#camera { position: relative; margin-top: 16px; aspect-ratio: 4 / 5; max-height: 62vh; width: 100%; overflow: hidden; border-radius: var(--radius); background: var(--viewer-paper); }
+#video, #outline { position: absolute; inset: 0; width: 100%; height: 100%; }
+#video { object-fit: cover; }
+#status { min-height: 1.5em; margin-top: 8px; }
+
+#result { margin-top: 12px; }
+figure { margin: 12px 0; }
+#line { display: block; width: 100%; border-radius: var(--radius-sm); background: var(--sunk); }
+figcaption { margin-top: 4px; }
+#ask { font-weight: 600; }
+#printings { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.printing { display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: center; width: 100%; padding: 8px; text-align: left; cursor: pointer;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); font: 400 1rem/1.35 var(--font-body); }
+.printing.best { border-color: var(--accent); background: var(--accent-soft); }
+.printing img { width: 74px; height: 103px; object-fit: contain; border-radius: 4.5% / 3.3%; }
+.printing b, .printing span { display: block; }
+.printing .num { font-family: var(--font-mono); font-size: 0.9rem; }
+.printing .how { color: var(--muted); font-size: 0.9rem; }
+.printing.best .how { color: var(--accent); font-weight: 600; }
+#more { width: 100%; margin-top: 8px; }
+.row { display: grid; grid-template-columns: 1.5fr 1fr .8fr; gap: 8px; margin-top: 16px; }
+.row .btn { padding: 8px 6px; font-size: 0.95rem; }
+
+#tally { margin-top: 32px; }
+#counts { margin-top: 4px; }
+#log { margin: 8px 0 14px; padding-left: 1.8em; font-size: 0.95rem; }
+#log li::marker { font-family: var(--font-mono); color: var(--muted); }
+#text { display: block; width: 100%; margin-top: 10px; padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); font: 400 1rem/1.4 var(--font-mono); }
+footer { margin-top: 48px; padding-bottom: max(24px, env(safe-area-inset-bottom)); font-size: 0.8rem; }
+footer p + p { margin-top: 8px; }
