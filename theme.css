@@ -1,0 +1,164 @@
+/* Bulk Tutor's look: every colour, font, corner, border, shadow and motion setting in one place.
+   styles.css draws the screens using only these names, so changing a value here changes it everywhere.
+   Layout (spacing, sizes, what sits where) stays in styles.css: Matt treats layout as function first.
+   The font files are in site/fonts/ and declared just below: a new font needs its files there, a rule here and its
+   Latin files in sw.js's FONTS list (kept for offline use).
+   index.html's <meta name="theme-color"> (the phone's status bar) is the one colour that can't live here. */
+
+/* ---- Font files, served from this site (nothing is asked of Google). Two files each, as Google Fonts splits them:
+   Latin, and Latin Extended, which a browser fetches only when a page shows one of its letters (an artist's "ł" or
+   "č"). Gabarito is one variable file per subset holding every weight from 400 to 900, so no weight is ever faked.
+   Other scripts fall back to the device's fonts. Licences: fonts/LICENSE.txt
+   (SIL Open Font License). ---- */
+@font-face { font-family: "Gabarito"; font-style: normal; font-weight: 400 900; font-display: swap; src: url(fonts/gabarito-latin-wght-normal.woff2) format("woff2"); unicode-range: U+20-7E,U+A0-AC,U+AE-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+323,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212; }
+@font-face { font-family: "Gabarito"; font-style: normal; font-weight: 400 900; font-display: swap; src: url(fonts/gabarito-latin-ext-wght-normal.woff2) format("woff2"); unicode-range: U+20,U+A0,U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-127,U+12A-12B,U+12E-130,U+132-133,U+136-137,U+139-13E,U+141-148,U+14A-14D,U+150-151,U+154-15B,U+15E-161,U+164-165,U+16A-17E,U+1CD-1CE,U+218-21B,U+237,U+2C7,U+2DD,U+300-301,U+303-304,U+308,U+323,U+1E80-1E85,U+1E9E,U+1EF2-1EF3; }
+/* Barlow Condensed (semibold only) writes the labels on box ends (0.108.0; direction B's box labels, Matt, Dec 9). */
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/barlow-condensed-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Barlow Condensed"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/barlow-condensed-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+
+:root {
+  /* ---- Colours, light theme: Slate, everywhere, shelves included (Matt, Dec 30, in place of Dec 29's Wood; a slightly
+     warmer one may come later). Slate blue is what is selected and what links; the logo's plum is kept for one thing, the
+     main button. Every text colour here reads at 4.5:1 or better on paper, surface, sunk and accent-soft. ---- */
+  --paper: #E1E4E6;          /* page background: the wall */
+  --surface: #FBFCFC;        /* panels, sheets, buttons */
+  --sunk: #D3D8DC;           /* wells, empty bars, placeholders */
+  --ink: #1F262C;            /* text */
+  --name-ink: #1F262C;       /* his handwritten name, header and welcome */
+  --muted: #4C565F;          /* secondary text, icons */
+  --line: #C9CFD4;           /* borders and dividers */
+  --panel-edge: transparent; /* round panels and number tiles: none, their fill sets them apart (Matt, Dec 30: a line means something to tap) */
+  --accent: #34506A;         /* links, selected things */
+  --accent-soft: #D8E2EA;    /* selected backgrounds */
+  --main: #5B2C67;           /* the main button only: the one that finishes what you came to the screen to do, at most one on a screen or a sheet (Matt, Dec 30) */
+  --ctl-open: color-mix(in srgb, var(--accent-soft) 35%, var(--surface));   /* an opened Filter's outline (0.103.0); follows the theme */
+  --value: #6B4C00;          /* prices, the Beta pill */
+  --warn: #8F3D17;
+  --warn-soft: #F3DDD0;
+  --ok: #265E30;
+  --ok-soft: #DCEBDA;
+
+  /* ---- Fonts ---- */
+  --font-display: "Gabarito", system-ui, -apple-system, "Segoe UI", sans-serif;   /* headings, deck names */
+  --font-body: "Gabarito", system-ui, -apple-system, "Segoe UI", sans-serif;      /* text: the same family */
+  --weight-display: 700;     /* headings: a step bolder than bold text */
+  --font-mono: var(--font-body);   /* numbers, prices, counts: the same family since version 2, whose figures are all one width when asked (tabular-nums) */
+  --font-label: "Barlow Condensed", "Arial Narrow", sans-serif;               /* the label on a box end (0.108.0) */
+
+  /* ---- Shape. Circles (50%) and card images (a real card's corners) are geometry, not theme. ---- */
+  --radius-xs: 3px;          /* bars, meters, chart columns, swatches */
+  --radius-sm: 6px;          /* small icon buttons, focus outlines on pictures */
+  --radius-md: 8px;          /* buttons, fields, segmented controls, small cards */
+  --radius: 10px;            /* panels, location tiles */
+  --radius-lg: 14px;         /* sheets (dialogs) */
+  --radius-pill: 999px;      /* chips, pills, tags */
+  --radius-box: 6px;         /* a box end: a cardboard box's corner (0.108.0) */
+  --radius-label: 3px;       /* the label on it, and anything set inside a box end: nested corners shrink by the gap and
+                                the border, never under 3px (Matt, Dec 9: "inner = outer - gap - border") */
+  --border-w: 1px;           /* every hairline border (focus outlines stay 2px) */
+
+  /* ---- Depth ---- */
+  --shadow-lift: 0 -1px 3px color-mix(in srgb, var(--ink) 10%, transparent);   /* stacked card tabs */
+  --shadow-sheet: 0 18px 50px rgba(0, 0, 0, 0.35);                              /* dialogs on desktop */
+  --ring-hover: 0 0 0 2px var(--accent);          /* hovering a card picture or a location tile */
+  --ring-focus: 0 0 0 3px var(--accent-soft);     /* a search field being typed in */
+  --ring-select: 0 0 0 3px var(--accent);         /* a card picture that is selected: round it, never on it */
+  --tile-edge: inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent);   /* location tiles */
+  --mana-shadow: -0.07em 0.07em 0 rgba(0, 0, 0, 0.85);   /* under each mana symbol, as printed cards have (0.102.0; a box-shadow since 0.105.1) */
+  --rule: color-mix(in srgb, var(--line) 40%, var(--muted));            /* between a list's groups: firmer than its rows' dashes */
+  --backdrop: rgba(12, 16, 20, 0.55);             /* behind an open sheet */
+
+  /* ---- Motion. Durations drop to 0 for people who ask their device to reduce motion (below). ---- */
+  --dur-fast: 0.12s;         /* hover colours, small chevrons */
+  --dur: 0.15s;              /* folding and unfolding */
+  --dur-slow: 0.3s;          /* spare, for larger movements (sheets, page changes) later */
+  --ease: ease;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-snap: cubic-bezier(0.23, 1, 0.32, 1);      /* Cards travel (0.108.0): a sticker landing, a count rolling */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);   /* a card in flight to its box */
+
+  /* ---- Fold markers, drawn by the stylesheet as a chevron (0.102.0; was a font's ▸ ▾, which sat low and small). Marks
+     the script writes are MARK in core.js. ---- */
+  --fold-size: 0.5em;        /* the chevron's square, before it turns */
+  --fold-stroke: 2px;        /* its two strokes */
+
+  /* ---- The logo (palette V9): the box, the dark inside its hole and the eyes are the same in both themes; on light
+     backgrounds the ears are the buttons' purple (Matt, Nov 19: "Deep ears"; 7.5:1 on the page, was #8B6D96). The app
+     icons use the same values (design/make_images.py). ---- */
+  --logo-ears: #71367E; --logo-box: #83604C; --logo-hole: #29012B; --logo-eyes: #F1C15F;
+  --welcome-page: #E1E4E6;   /* the page behind the welcome: the wall, like every other screen since version 2 */
+  /* Widget drawn in more detail (icons.svg#widget: the "Joined" one, Matt, Dec 29), for where he is shown large; the plain
+     logo stays for the header, the app icons and small uses. These shade the logo's own colours. */
+  --widget-ear: color-mix(in srgb, var(--logo-ears) 62%, #1B0A1F); --widget-rim: color-mix(in srgb, var(--logo-box) 80%, #FFFFFF);
+  --shelf: #2D343B; --shelf-lip: #505A64;   /* the board he stands on */
+  --widget-shade: color-mix(in srgb, var(--logo-box) 62%, #000000);
+
+  /* ---- Location colours, picked to match real boxes (the same in both themes), and the symbol drawn on them. Purple is
+     every location's default, so it follows the brand: V9's plum since 0.99.0 (was the old violet, #6B34B4). ---- */
+  --loc-black: #26212E; --loc-white: #F1ECE2; --loc-blue: #2F6FD0; --loc-red: #B3383F; --loc-green: #3E8E4A;
+  --loc-yellow: #E0AE2B; --loc-purple: #7C408E; --loc-orange: #D9692A; --loc-brown: #86654A; --loc-grey: #8D93A0;
+  --loc-on: #FFFFFF; --loc-on-light: #1C1724;
+
+  /* ---- Box ends (0.108.0; direction A with B's box labels, Matt, Dec 9): each place on the Collection is drawn as the
+     end of its box in its own colour, with a paper label. The label is the same light paper in both themes, so its
+     text colours are fixed; kraft is the cardboard (the logo's box) for its edge and for places with no box colour.
+     The rim keeps a face at about 3:1 against the page: darker than the box in light mode, lighter in dark. ---- */
+  --st: #FBFCFC; --st-ink: #1F262C; --st-muted: #2F3941; --st-warn: #A3340F;   /* 9.5:1 or better on it, day and night (Matt, Dec 29: brown on light brown was "a little hard to read") */
+  --kraft: #83604C; --kraft-ink: #6B4A38;
+  /* The shelf (0.121.0, home): the sticker for cards that have to move, the tape on a note and "New deck"; the cards
+     standing in an open box. A box's own rim is its colour mixed with --rim-mix (Matt, Dec 30: "I like each box's color"). */
+  --sticker: #FFC43D; --sticker-ink: #1F262C; --card-edge: #59636C; --pile: #B98763; --pile-ink: #2A1807;
+  --card-shadow: rgba(12, 18, 24, 0.25);
+  --rim-mix: #1F262C;          /* what a box's colour is mixed with for its rim: darker than the box by day, lighter at night */
+  --plus-ink: #FFFFFF;         /* a "+N" sticker's text, on the value colour */
+
+  /* ---- Fixed: Magic's colours (mana pips and the drawn symbols), the same in every theme. ---- */
+  --mana-w: #F7F1D5; --mana-u: #A6D1EE; --mana-b: #BFB4AE; --mana-r: #F3A07C; --mana-g: #9BD2AC; --mana-c: #CFD3D6;
+  --pip-ink: #1C1724;
+  --mana-edge: rgba(0, 0, 0, 0.25);
+  --mana-edge-strong: rgba(0, 0, 0, 0.3);
+  --mana-phyrexian: rgba(0, 0, 0, 0.35);
+
+  /* ---- The card viewer is always dark, whatever the theme. ---- */
+  --viewer-paper: #0E1012; --viewer-surface: #202427; --viewer-sunk: #2F3438; --viewer-ink: #F1F4F6;
+  --viewer-muted: #BEC6CC; --viewer-line: #48515A; --viewer-accent: #A9C4DA; --viewer-accent-soft: #3A4A58;
+}
+
+/* ---- Colours, dark theme: the device's setting, unless Settings › Appearance picked one. Slate at night: a light slate blue for
+   what is selected, the logo's lavender for the main button (dark text on both) and its amber the value colour. ---- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #202427; --surface: #2F3438; --sunk: #3D444A; --ink: #F1F4F6; --name-ink: #F1F4F6; --muted: #BEC6CC;
+    --line: #48515A; --accent: #A9C4DA; --accent-soft: #3A4A58; --main: #CDB2D3; --value: #F1C15F; --logo-ears: #A38FAA;
+    --warn: #FFA47C; --warn-soft: #4D3126; --ok: #8FD49B; --ok-soft: #2B4230; --welcome-page: #202427; color-scheme: dark;
+    --logo-box: #9A735C; --logo-hole: #1B0A1F; --shelf: #0E1012; --shelf-lip: #4A535B; --st: #E4E8EB; --kraft-ink: #D5B29C; --rim-mix: #F1F4F6; --plus-ink: #202427;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #202427; --surface: #2F3438; --sunk: #3D444A; --ink: #F1F4F6; --name-ink: #F1F4F6; --muted: #BEC6CC;
+  --line: #48515A; --accent: #A9C4DA; --accent-soft: #3A4A58; --main: #CDB2D3; --value: #F1C15F; --logo-ears: #A38FAA;
+  --warn: #FFA47C; --warn-soft: #4D3126; --ok: #8FD49B; --ok-soft: #2B4230; --welcome-page: #202427; color-scheme: dark;
+  --logo-box: #9A735C; --logo-hole: #1B0A1F; --shelf: #0E1012; --shelf-lip: #4A535B; --st: #E4E8EB; --kraft-ink: #D5B29C; --rim-mix: #F1F4F6; --plus-ink: #202427;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0s; --dur: 0s; --dur-slow: 0s; }
+}
+
+/* ---- The welcome as an overlay (0.101.2; Matt, Nov 18: "Overlay for sure"), on the welcome and the footer under it only,
+   so a dialog opened from it (Settings, About) keeps the theme. It stands on the wall like every other screen since
+   version 2 (it was the link preview's plum in dark mode, a light lavender in light). Its box is see-through, so surface is
+   the wall; the borders are firmer than the theme's, as the buttons sit on the wall and not on a panel. The light rule
+   sets `--beta-*`, so the dark rules must set them too. ---- */
+body[data-welcome] #main, body[data-welcome] #footer {
+  --surface: #E1E4E6; --line: #97A1AA;
+  --beta-fill: #E1E4E6; --beta-ink: #6B4C00;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body[data-welcome] #main, :root:not([data-theme="light"]) body[data-welcome] #footer {
+    --surface: #202427; --line: #66717A; --beta-fill: #202427; --beta-ink: #F1C15F;
+  }
+}
+:root[data-theme="dark"] body[data-welcome] #main, :root[data-theme="dark"] body[data-welcome] #footer {
+  --surface: #202427; --line: #66717A; --beta-fill: #202427; --beta-ink: #F1C15F;
+}
